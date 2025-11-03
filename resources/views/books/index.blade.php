@@ -68,18 +68,21 @@
                             </td>
                         </tr>
                     @empty
-                        <tr>
-                            <td colspan="6" class="text-center py-4 text-muted">
-                                @if (request('search'))
-                                    هیچ کتابی با "<strong>{{ request('search') }}</strong>" پیدا نشد.
-                                @else
-                                    هنوز هیچ کتابی اضافه نشده است.
-                                @endif
-                            </td>
-                        </tr>
+                        <!-- در صورت خالی بودن داده‌ها -->
                     @endforelse
                 </tbody>
             </table>
+            <!-- پیام خالی بودن خارج از DataTable -->
+            @if ($books->count() == 0)
+                <div class="text-center py-5 text-muted">
+                    @if (request('search'))
+                        هیچ کتابی با "<strong>{{ request('search') }}</strong>" پیدا نشد.
+                    @else
+                        هنوز هیچ کتابی اضافه نشده است.
+                    @endif
+                </div>
+            @endif
+
         </div>
     </div>
 @endsection
@@ -87,17 +90,29 @@
 @push('scripts')
     <script>
         $(document).ready(function() {
-            $('#books-table').DataTable({
-                responsive: true,
-                language: {
-                    url: 'https://cdn.datatables.net/plug-ins/2.0.8/i18n/fa.json'
-                },
-                pageLength: 10,
-                columnDefs: [{
-                    orderable: false,
-                    targets: [0, 5]
-                }]
-            });
+            // فقط اگر داده وجود دارد DataTable را فعال کن
+            @if ($books->count() > 0)
+                $('#books-table').DataTable({
+                    responsive: true,
+                    language: {
+                        url: 'https://cdn.datatables.net/plug-ins/2.0.8/i18n/fa.json'
+                    },
+                    pageLength: 10,
+                    columnDefs: [{
+                        orderable: false,
+                        targets: [0, 5]
+                    }],
+                    // برای جلوگیری از خطاهای احتمالی دیگر
+                    processing: true,
+                    serverSide: false,
+                    searching: true,
+                    info: true,
+                    paging: true
+                });
+            @else
+                // اگر داده‌ای نیست، یک پیام ساده نمایش بده
+                console.log('هیچ داده‌ای برای نمایش وجود ندارد');
+            @endif
         });
     </script>
 @endpush

@@ -2,7 +2,13 @@
     <div class="container">
         <a class="navbar-brand fw-bold d-flex align-items-center" href="{{ route('dashboard') }}">
             <i class="fas fa-book-open me-2"></i>
-            کتابخانه شخصی
+            کتابخانه
+            @auth
+                <span class="ms-2 small">
+                    {{ Auth::user()->name }}
+                </span>
+            @endauth
+
         </a>
 
         <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
