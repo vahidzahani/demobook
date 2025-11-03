@@ -7,12 +7,8 @@
         <div class="collapse navbar-collapse" id="navbarNav">
             <ul class="navbar-nav ms-auto">
                 @auth
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ route('categories.index') }}">دسته‌بندی‌ها</a>
-                    </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ route('books.index') }}">کتاب‌ها</a>
-                    </li>
+                    <li class="nav-item"><a class="nav-link" href="{{ route('categories.index') }}">دسته‌بندی‌ها</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ route('books.index') }}">کتاب‌ها</a></li>
                     <li class="nav-item">
                         <form method="POST" action="{{ route('logout') }}" class="d-inline">
                             @csrf
@@ -20,9 +16,7 @@
                         </form>
                     </li>
                 @else
-                    <li class="nav-item">
-                        <a class="nav-link" href="{{ route('login') }}">ورود</a>
-                    </li>
+                    <li class="nav-item"><a class="nav-link" href="{{ route('login') }}">ورود</a></li>
                 @endauth
             </ul>
         </div>
