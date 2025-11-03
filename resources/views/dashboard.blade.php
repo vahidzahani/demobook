@@ -1,17 +1,23 @@
-<x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-            {{ __('Dashboard') }}
-        </h2>
-    </x-slot>
+@extends('layouts.app')
+@section('title', 'داشبورد')
 
-    <div class="py-12">
-        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
-                <div class="p-6 text-gray-900">
-                    {{ __("You're logged in!") }}
+@section('content')
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="card text-center border-primary">
+                <div class="card-body">
+                    <h5 class="card-title text-primary">تعداد کتاب‌ها</h5>
+                    <h2>{{ \App\Models\Book::count() }}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card text-center border-success">
+                <div class="card-body">
+                    <h5 class="card-title text-success">تعداد دسته‌بندی‌ها</h5>
+                    <h2>{{ \App\Models\Category::count() }}</h2>
                 </div>
             </div>
         </div>
     </div>
-</x-app-layout>
+@endsection
