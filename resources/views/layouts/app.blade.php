@@ -17,172 +17,32 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap"
         rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
 
-    <style>
-        /* فونت + RTL */
-        body {
-            font-family: 'Vazirmatn', Tahoma, sans-serif !important;
-            direction: rtl;
-            text-align: right;
-            background: #f5f7fa;
-            line-height: 1.7;
-        }
-
-        .card {
-            border-radius: 12px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-            overflow: hidden;
-            transition: transform 0.2s;
-        }
-
-        .card:hover {
-            transform: translateY(-2px);
-        }
-
-        .table {
-            font-size: 0.95rem;
-        }
-
-        .table th {
-            font-weight: 600;
-            background: #f8f9fa;
-        }
-
-        .table img {
-            border-radius: 6px;
-        }
-
-        .form-control,
-        .form-select {
-            border-radius: 8px;
-            padding: 10px 14px;
-            font-size: 0.95rem;
-        }
-
-        .form-control:focus,
-        .form-select:focus {
-            border-color: #0d6efd;
-            box-shadow: 0 0 0 0.2rem rgba(13, 110, 253, 0.15);
-        }
-
-        .btn {
-            border-radius: 8px;
-            font-weight: 500;
-            padding: 8px 16px;
-        }
-
-        .btn-sm {
-            padding: 5px 10px;
-            font-size: 0.85rem;
-        }
-
-        @media (max-width: 576px) {
-            .container {
-                padding: 0 15px;
-            }
-
-            h3 {
-                font-size: 1.4rem;
-            }
-
-            .btn {
-                font-size: 0.9rem;
-                padding: 6px 12px;
-            }
-
-            .table {
-                font-size: 0.85rem;
-            }
-
-            .table img {
-                width: 40px !important;
-                height: 40px !important;
-            }
-
-            .d-flex.justify-content-between {
-                flex-direction: column;
-                gap: 10px;
-            }
-
-            .d-flex.justify-content-between .btn {
-                width: 100%;
-            }
-        }
-
-        @media (min-width: 577px) and (max-width: 768px) {
-            .table img {
-                width: 45px !important;
-                height: 45px !important;
-            }
-        }
-
-        @media (min-width: 992px) {
-            .container {
-                max-width: 1100px;
-            }
-        }
-
-        .navbar {
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-        }
-
-        .alert {
-            border-radius: 8px;
-            font-size: 0.95rem;
-        }
-
-        .dashboard-card {
-            transition: all 0.3s ease;
-            cursor: pointer;
-        }
-
-        .dashboard-card:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12) !important;
-        }
-
-        .dashboard-card h2 {
-            transition: all 0.3s ease;
-        }
-
-        .dashboard-card:hover h2 {
-            transform: scale(1.1);
-        }
-
-        /* SweetAlert2 */
-        .swal2-popup {
-            border-radius: 16px !important;
-            font-family: 'Vazirmatn', Tahoma, sans-serif !important;
-        }
-
-        .swal2-title {
-            font-size: 1.4rem !important;
-            font-weight: 600 !important;
-        }
-
-        .swal2-html-container {
-            font-size: 1rem !important;
-        }
-
-        .swal2-confirm,
-        .swal2-cancel {
-            border-radius: 10px !important;
-            font-weight: 500 !important;
-        }
-    </style>
+    <!-- استایل اختصاصی -->
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}?v{{ time() }}">
 </head>
 
 <body>
 
     @include('layouts.navigation')
 
+    @if (session('error'))
+        <div class="alert alert-danger alert-dismissible fade show">
+            {{ session('error') }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    @endif
+
+
     <div class="container mt-4">
-        @if (session('success'))
+        {{-- @if (session('success'))
             <div class="alert alert-success alert-dismissible fade show">
                 {{ session('success') }}
                 <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
             </div>
-        @endif
+        @endif --}}
+
 
         @yield('content')
     </div>

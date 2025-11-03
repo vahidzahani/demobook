@@ -28,6 +28,16 @@
                     </tr>
                 </thead>
                 <tbody>
+                    <!-- ردیف نامرئی برای جلوگیری از خطای DataTables -->
+                    <tr class="d-none">
+                        <td data-sort="0"></td>
+                        <td data-sort="0"></td>
+                        <td data-sort="0"></td>
+                        <td data-sort="0"></td>
+                        <td data-sort="0"></td>
+                        <td data-sort="0"></td>
+                    </tr>
+
                     @forelse ($books as $book)
                         <tr>
                             <td>
@@ -50,29 +60,26 @@
                                 <a href="{{ route('books.edit', $book) }}" class="btn btn-sm btn-warning">ویرایش</a>
                                 <button type="button" class="btn btn-sm btn-danger"
                                     onclick="confirmDelete(
-                                        '{{ route('books.destroy', $book) }}',
-                                        'کتاب: {{ addslashes(htmlspecialchars($book->title, ENT_QUOTES)) }}'
-                                    )">
+                            '{{ route('books.destroy', $book) }}',
+                            'کتاب: {{ addslashes(htmlspecialchars($book->title, ENT_QUOTES)) }}'
+                        )">
                                     حذف
                                 </button>
                             </td>
                         </tr>
                     @empty
-                        <!-- در صورت خالی بودن داده‌ها -->
+                        <tr>
+                            <td colspan="6" class="text-center py-4 text-muted">
+                                @if (request('search'))
+                                    هیچ کتابی با "<strong>{{ request('search') }}</strong>" پیدا نشد.
+                                @else
+                                    هنوز هیچ کتابی اضافه نشده است.
+                                @endif
+                            </td>
+                        </tr>
                     @endforelse
                 </tbody>
             </table>
-
-            <!-- پیام خالی بودن خارج از DataTable -->
-            @if ($books->count() == 0)
-                <div class="text-center py-5 text-muted">
-                    @if (request('search'))
-                        هیچ کتابی با "<strong>{{ request('search') }}</strong>" پیدا نشد.
-                    @else
-                        هنوز هیچ کتابی اضافه نشده است.
-                    @endif
-                </div>
-            @endif
         </div>
     </div>
 @endsection
@@ -80,43 +87,17 @@
 @push('scripts')
     <script>
         $(document).ready(function() {
-            // فقط اگر داده وجود دارد DataTable را فعال کن
-            @if ($books->count() > 0)
-                $('#books-table').DataTable({
-                    responsive: true,
-                    language: {
-                        url: 'https://cdn.datatables.net/plug-ins/2.0.8/i18n/fa.json'
-                    },
-                    pageLength: 10,
-                    columnDefs: [{
-                        orderable: false,
-                        targets: [0, 5]
-                    }],
-                    // برای جلوگیری از خطاهای احتمالی دیگر
-                    processing: true,
-                    serverSide: false,
-                    searching: true,
-                    info: true,
-                    paging: true
-                });
-            @else
-                // اگر داده‌ای نیست، یک پیام ساده نمایش بده
-                console.log('هیچ داده‌ای برای نمایش وجود ندارد');
-            @endif
+            $('#books-table').DataTable({
+                responsive: true,
+                language: {
+                    url: 'https://cdn.datatables.net/plug-ins/2.0.8/i18n/fa.json'
+                },
+                pageLength: 10,
+                columnDefs: [{
+                    orderable: false,
+                    targets: [0, 5]
+                }]
+            });
         });
-
-        function confirmDelete(url, title) {
-            if (confirm(`آیا از حذف "${title}" مطمئن هستید؟`)) {
-                const form = document.createElement('form');
-                form.method = 'POST';
-                form.action = url;
-                form.innerHTML = `
-                    @csrf
-                    @method('DELETE')
-                `;
-                document.body.appendChild(form);
-                form.submit();
-            }
-        }
     </script>
 @endpush

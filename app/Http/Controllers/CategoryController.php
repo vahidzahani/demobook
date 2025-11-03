@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Category;
 use Illuminate\Http\Request;
+use App\Models\Category;
 
 class CategoryController extends Controller
 {
@@ -47,7 +47,21 @@ class CategoryController extends Controller
 
     public function destroy(Category $category)
     {
+
+
+
+        $bookCount = $category->books()->count();
+
+        if ($bookCount > 0) {
+            return redirect()
+                ->route('categories.index')
+                ->with('error', "این دسته‌بندی با {$bookCount} کتاب مرتبط است. ابتدا کتاب‌ها را حذف یا دسته‌بندی آن‌ها را تغییر دهید.");
+        }
+
         $category->delete();
-        return redirect()->route('categories.index')->with('success', 'دسته‌بندی حذف شد.');
+
+        return redirect()
+            ->route('categories.index')
+            ->with('success', 'دسته‌بندی با موفقیت حذف شد.');
     }
 }
