@@ -17,6 +17,7 @@
                     </li>
                 @else
                     <li class="nav-item"><a class="nav-link" href="{{ route('login') }}">ورود</a></li>
+                    <li class="nav-item"><a class="nav-link" href="{{ route('register') }}">ثبت‌نام</a></li>
                 @endauth
             </ul>
         </div>
