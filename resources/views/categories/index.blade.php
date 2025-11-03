@@ -26,8 +26,13 @@
                                 <a href="{{ route('categories.edit', $category) }}" class="btn btn-sm btn-warning">ویرایش</a>
                                 <form action="{{ route('categories.destroy', $category) }}" method="POST" class="d-inline">
                                     @csrf @method('DELETE')
-                                    <button type="submit" class="btn btn-sm btn-danger"
-                                        onclick="return confirm('حذف؟')">حذف</button>
+                                    <button type="button" class="btn btn-sm btn-danger"
+                                        onclick="confirmDelete(
+            '{{ route('categories.destroy', $category) }}',
+            'دسته‌بندی: {{ addslashes(htmlspecialchars($category->name, ENT_QUOTES)) }}'
+        )">
+                                        حذف
+                                    </button>
                                 </form>
                             </td>
                         </tr>
