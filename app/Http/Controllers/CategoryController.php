@@ -4,15 +4,18 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use App\Models\Category;
+use Illuminate\Support\Facades\Auth;
 
 class CategoryController extends Controller
 {
     public function index()
     {
-        $categories = Category::all();
+        $categories = Category::where('user_id', Auth::id())
+            ->withCount('books')
+            ->get();
+
         return view('categories.index', compact('categories'));
     }
-
     public function create()
     {
         return view('categories.create');
@@ -25,7 +28,12 @@ class CategoryController extends Controller
             'description' => 'nullable|string'
         ]);
 
-        Category::create($request->all());
+        // Category::create($request->all());
+        $category = Category::create([
+            'name' => $request->name,
+            'description' => $request->description,
+            'user_id' => Auth::id(),
+        ]);
         return redirect()->route('categories.index')->with('success', 'دسته‌بندی اضافه شد.');
     }
 

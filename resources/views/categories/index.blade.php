@@ -23,16 +23,19 @@
                             <td>{{ $category->name }}</td>
                             <td>{{ $category->description ?? '-' }}</td>
                             <td>
-                                <a href="{{ route('categories.edit', $category) }}" class="btn btn-sm btn-warning">ویرایش</a>
-                                <form action="{{ route('categories.destroy', $category) }}" method="POST" class="d-inline">
-                                    @csrf @method('DELETE')
-                                    <button type="button" class="btn btn-sm btn-danger"
-                                        onclick="confirmDelete(
-            '{{ route('categories.destroy', $category) }}',
-            'دسته‌بندی: {{ addslashes(htmlspecialchars($category->name, ENT_QUOTES)) }}'
-        )">
+                                <div class="d-flex gap-2">
+                                    <a href="{{ route('categories.edit', $category) }}"
+                                        class="btn btn-sm btn-outline-primary d-flex align-items-center gap-1">
+                                        <i class="fas fa-pencil-alt"></i>
+                                        ویرایش
+                                    </a>
+                                    <button type="button"
+                                        class="btn btn-sm btn-outline-danger d-flex align-items-center gap-1"
+                                        onclick="confirmDelete( '{{ route('categories.destroy', $category) }}', 'دسته‌بندی: {{ addslashes(htmlspecialchars($category->name, ENT_QUOTES)) }}' )">
+                                        <i class="fas fa-times"></i>
                                         حذف
                                     </button>
+                                </div>
                                 </form>
                             </td>
                         </tr>

@@ -57,14 +57,22 @@
                             <td>{{ $book->publisher ?? '-' }}</td>
                             <td>{{ $book->category->name ?? '—' }}</td>
                             <td>
-                                <a href="{{ route('books.edit', $book) }}" class="btn btn-sm btn-warning">ویرایش</a>
-                                <button type="button" class="btn btn-sm btn-danger"
-                                    onclick="confirmDelete(
-                            '{{ route('books.destroy', $book) }}',
-                            'کتاب: {{ addslashes(htmlspecialchars($book->title, ENT_QUOTES)) }}'
-                        )">
-                                    حذف
-                                </button>
+                                <div class="d-flex gap-2">
+                                    <a href="{{ route('books.edit', $book) }}"
+                                        class="btn btn-sm btn-outline-primary d-flex align-items-center gap-1">
+                                        <i class="fas fa-edit"></i>
+                                        ویرایش
+                                    </a>
+                                    <button type="button"
+                                        class="btn btn-sm btn-outline-danger d-flex align-items-center gap-1"
+                                        onclick="confirmDelete(
+            '{{ route('books.destroy', $book) }}',
+            'کتاب: {{ addslashes(htmlspecialchars($book->title, ENT_QUOTES)) }}'
+        )">
+                                        <i class="fas fa-trash"></i>
+                                        حذف
+                                    </button>
+                                </div>
                             </td>
                         </tr>
                     @empty

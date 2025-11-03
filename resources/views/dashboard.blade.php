@@ -1,6 +1,9 @@
 @extends('layouts.app')
 @section('title', 'داشبورد')
-
+@php
+    $userBooks = \App\Models\Book::where('user_id', auth()->id())->count();
+    $userCategories = \App\Models\Category::where('user_id', auth()->id())->count();
+@endphp
 @section('content')
     <div class="row g-4">
         <!-- کارت کتاب‌ها -->
@@ -8,8 +11,8 @@
             <a href="{{ route('books.index') }}" class="text-decoration-none">
                 <div class="card text-center border-primary h-100 dashboard-card">
                     <div class="card-body d-flex flex-column justify-content-center">
-                        <h5 class="text-primary mb-3">تعداد کتاب‌ها</h5>
-                        <h2 class="text-primary">{{ \App\Models\Book::count() }}</h2>
+                        <h5 class="text-primary mb-3">کتاب‌های من</h5>
+                        <h2 class="text-primary">{{ $userBooks }}</h2>
                     </div>
                 </div>
             </a>
@@ -20,8 +23,8 @@
             <a href="{{ route('categories.index') }}" class="text-decoration-none">
                 <div class="card text-center border-success h-100 dashboard-card">
                     <div class="card-body d-flex flex-column justify-content-center">
-                        <h5 class="text-success mb-3">تعداد دسته‌بندی‌ها</h5>
-                        <h2 class="text-success">{{ \App\Models\Category::count() }}</h2>
+                        <h5 class="text-success mb-3">دسته‌بندی‌های من</h5>
+                        <h2 class="text-success">{{ $userCategories }}</h2>
                     </div>
                 </div>
             </a>
