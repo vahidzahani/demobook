@@ -136,6 +136,25 @@
             border-radius: 8px;
             font-size: 0.95rem;
         }
+
+        /* افکت hover برای کارت‌های داشبورد */
+        .dashboard-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12) !important;
+        }
+
+        .dashboard-card h2 {
+            transition: all 0.3s ease;
+        }
+
+        .dashboard-card:hover h2 {
+            transform: scale(1.1);
+        }
     </style>
 </head>
 
