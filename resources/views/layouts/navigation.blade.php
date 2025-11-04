@@ -19,6 +19,12 @@
             <ul class="navbar-nav ms-auto align-items-lg-center">
                 @auth
                     <li class="nav-item mx-1">
+                        <a class="nav-link d-flex align-items-center py-2 px-3 rounded" href="{{ route('profile.edit') }}">
+                            <i class="fas fa-user me-2"></i>
+                            پروفایل
+                        </a>
+                    </li>
+                    <li class="nav-item mx-1">
                         <a class="nav-link d-flex align-items-center py-2 px-3 rounded"
                             href="{{ route('categories.index') }}">
                             <i class="fas fa-folder me-2"></i>
