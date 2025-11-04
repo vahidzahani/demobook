@@ -56,19 +56,25 @@ class BookController extends Controller
         ]);
 
         $data = $request->only(['title', 'author', 'publisher', 'category_id']);
-
-        // اضافه کردن user_id
         $data['user_id'] = Auth::id();
 
-        // آپلود تصویر
         if ($request->hasFile('cover_image')) {
-            $data['cover_image'] = $request->file('cover_image')->store('covers', 'public');
+            $imageName = time() . '_' . $request->file('cover_image')->getClientOriginalName();
+
+            // مسیر public_html/covers
+            $path = $_SERVER['DOCUMENT_ROOT'] . '/covers';
+            if (!file_exists($path)) {
+                mkdir($path, 0775, true);
+            }
+
+            $request->file('cover_image')->move($path, $imageName);
+            $data['cover_image'] = 'covers/' . $imageName;
         }
 
         Book::create($data);
-
         return redirect()->route('books.index')->with('success', 'کتاب با موفقیت اضافه شد.');
     }
+
     public function edit(Book $book)
     {
 
@@ -80,7 +86,6 @@ class BookController extends Controller
 
     public function update(Request $request, Book $book)
     {
-        // جایگزین $this->authorize('update', $book);
         if ($book->user_id !== Auth::id()) {
             abort(403, 'شما اجازه ویرایش این کتاب را ندارید.');
         }
@@ -94,9 +99,23 @@ class BookController extends Controller
         ]);
 
         $data = $request->except('cover_image');
+
         if ($request->hasFile('cover_image')) {
-            if ($book->cover_image) Storage::disk('public')->delete($book->cover_image);
-            $data['cover_image'] = $request->file('cover_image')->store('covers', 'public');
+            // حذف فایل قبلی (اگر وجود دارد)
+            if ($book->cover_image && file_exists($_SERVER['DOCUMENT_ROOT'] . '/' . $book->cover_image)) {
+                unlink($_SERVER['DOCUMENT_ROOT'] . '/' . $book->cover_image);
+            }
+
+            $imageName = time() . '_' . $request->file('cover_image')->getClientOriginalName();
+
+            // مسیر public_html/covers
+            $path = $_SERVER['DOCUMENT_ROOT'] . '/covers';
+            if (!file_exists($path)) {
+                mkdir($path, 0775, true);
+            }
+
+            $request->file('cover_image')->move($path, $imageName);
+            $data['cover_image'] = 'covers/' . $imageName;
         }
 
         $book->update($data);
@@ -105,13 +124,17 @@ class BookController extends Controller
 
     public function destroy(Book $book)
     {
-        // اضافه کردن چک authorization
         if ($book->user_id !== Auth::id()) {
             abort(403, 'شما اجازه حذف این کتاب را ندارید.');
         }
 
-        if ($book->cover_image) Storage::disk('public')->delete($book->cover_image);
+        // حذف فایل کاور از public_html
+        if ($book->cover_image && file_exists($_SERVER['DOCUMENT_ROOT'] . '/' . $book->cover_image)) {
+            unlink($_SERVER['DOCUMENT_ROOT'] . '/' . $book->cover_image);
+        }
+
         $book->delete();
+
         return redirect()->route('books.index')->with('success', 'کتاب حذف شد.');
     }
 }

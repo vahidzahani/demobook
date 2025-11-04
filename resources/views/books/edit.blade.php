@@ -67,7 +67,7 @@
                             <label class="form-label fw-semibold">تصویر فعلی</label>
                             <div class="border rounded p-3 bg-light">
                                 @if ($book->cover_image)
-                                    <img src="{{ asset('storage/' . $book->cover_image) }}" class="rounded mb-2"
+                                    <img src="{{ asset($book->cover_image) }}" class="rounded mb-2"
                                         style="max-height: 120px; max-width: 100%;">
                                     <div class="form-text text-center">تصویر فعلی کتاب</div>
                                 @else

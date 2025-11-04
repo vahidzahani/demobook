@@ -42,7 +42,7 @@
                         <tr>
                             <td>
                                 @if ($book->cover_image)
-                                    <img src="{{ asset('storage/' . $book->cover_image) }}" class="rounded"
+                                    <img src="{{ asset($book->cover_image) }}" class="rounded"
                                         style="width:50px;height:50px;object-fit:cover;" alt="{{ $book->title }}"
                                         loading="lazy">
                                 @else
