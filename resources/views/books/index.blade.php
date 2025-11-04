@@ -102,6 +102,8 @@
             @if ($books->count() > 0)
                 $('#books-table').DataTable({
                     responsive: true,
+                    scrollX: true,
+                    autoWidth: false,
                     language: {
                         url: 'https://cdn.datatables.net/plug-ins/2.0.8/i18n/fa.json'
                     },
